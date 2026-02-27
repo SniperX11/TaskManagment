@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "tDcifK4Jqu8=",
+  "dgSpecHash": "OfGjpqkvgtc=",
   "success": true,
   "projectFilePath": "/home/runner/work/TaskManagment/TaskManagment/backend/src/Domain/TaskManagement.Domain.csproj",
   "expectedPackageFiles": [
-    "/home/runner/.nuget/packages/microsoft.netcore.app.ref/8.0.23/microsoft.netcore.app.ref.8.0.23.nupkg.sha512",
-    "/home/runner/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.23/microsoft.aspnetcore.app.ref.8.0.23.nupkg.sha512"
+    "/tmp/codeql-scratch-1a906b64b6c7d79e/dbs/csharp/working/packages/microsoft.netcore.app.ref/8.0.23/microsoft.netcore.app.ref.8.0.23.nupkg.sha512",
+    "/tmp/codeql-scratch-1a906b64b6c7d79e/dbs/csharp/working/packages/microsoft.aspnetcore.app.ref/8.0.23/microsoft.aspnetcore.app.ref.8.0.23.nupkg.sha512"
   ],
   "logs": []
 }

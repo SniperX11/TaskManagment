@@ -8,7 +8,7 @@
     "net8.0": []
   },
   "packageFolders": {
-    "/home/runner/.nuget/packages/": {}
+    "/tmp/codeql-scratch-1a906b64b6c7d79e/dbs/csharp/working/packages": {}
   },
   "project": {
     "version": "1.0.0",
@@ -16,7 +16,7 @@
       "projectUniqueName": "/home/runner/work/TaskManagment/TaskManagment/backend/src/Domain/TaskManagement.Domain.csproj",
       "projectName": "TaskManagement.Domain",
       "projectPath": "/home/runner/work/TaskManagment/TaskManagment/backend/src/Domain/TaskManagement.Domain.csproj",
-      "packagesPath": "/home/runner/.nuget/packages/",
+      "packagesPath": "/tmp/codeql-scratch-1a906b64b6c7d79e/dbs/csharp/working/packages",
       "outputPath": "/home/runner/work/TaskManagment/TaskManagment/backend/src/Domain/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [

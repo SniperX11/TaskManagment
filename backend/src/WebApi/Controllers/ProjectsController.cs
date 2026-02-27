@@ -18,13 +18,16 @@ public class ProjectsController : ControllerBase
         _projectService = projectService;
     }
 
-    private Guid GetUserId() => Guid.Parse(User.FindFirstValue("userId")!);
-    private string GetUserRole() => User.FindFirstValue(ClaimTypes.Role)!;
+    private Guid? TryGetUserId() => Guid.TryParse(User.FindFirstValue("userId"), out var id) ? id : null;
+    private string? TryGetUserRole() => User.FindFirstValue(ClaimTypes.Role);
 
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
-        var projects = await _projectService.GetAllAsync(GetUserId(), GetUserRole());
+        var userId = TryGetUserId();
+        var role = TryGetUserRole();
+        if (userId == null || role == null) return Unauthorized();
+        var projects = await _projectService.GetAllAsync(userId.Value, role);
         return Ok(projects);
     }
 
@@ -39,16 +42,21 @@ public class ProjectsController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateProjectRequest request)
     {
-        var project = await _projectService.CreateAsync(request, GetUserId());
+        var userId = TryGetUserId();
+        if (userId == null) return Unauthorized();
+        var project = await _projectService.CreateAsync(request, userId.Value);
         return CreatedAtAction(nameof(GetById), new { id = project.Id }, project);
     }
 
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(Guid id, [FromBody] UpdateProjectRequest request)
     {
+        var userId = TryGetUserId();
+        var role = TryGetUserRole();
+        if (userId == null || role == null) return Unauthorized();
         try
         {
-            var project = await _projectService.UpdateAsync(id, request, GetUserId(), GetUserRole());
+            var project = await _projectService.UpdateAsync(id, request, userId.Value, role);
             if (project == null) return NotFound();
             return Ok(project);
         }
@@ -61,9 +69,12 @@ public class ProjectsController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(Guid id)
     {
+        var userId = TryGetUserId();
+        var role = TryGetUserRole();
+        if (userId == null || role == null) return Unauthorized();
         try
         {
-            var result = await _projectService.DeleteAsync(id, GetUserId(), GetUserRole());
+            var result = await _projectService.DeleteAsync(id, userId.Value, role);
             if (!result) return NotFound();
             return NoContent();
         }

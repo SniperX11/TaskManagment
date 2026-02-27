@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TaskManagement.WebApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5b08c6e5412860beed3b949d9844d6426400d55a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cf714afae4772dfe875fbe540dc8e6fd91b00617")]
 [assembly: System.Reflection.AssemblyProductAttribute("TaskManagement.WebApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TaskManagement.WebApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

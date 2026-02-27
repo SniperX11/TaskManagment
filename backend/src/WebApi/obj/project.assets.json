@@ -1817,7 +1817,7 @@
     ]
   },
   "packageFolders": {
-    "/home/runner/.nuget/packages/": {}
+    "/tmp/codeql-scratch-1a906b64b6c7d79e/dbs/csharp/working/packages": {}
   },
   "project": {
     "version": "1.0.0",
@@ -1825,7 +1825,7 @@
       "projectUniqueName": "/home/runner/work/TaskManagment/TaskManagment/backend/src/WebApi/TaskManagement.WebApi.csproj",
       "projectName": "TaskManagement.WebApi",
       "projectPath": "/home/runner/work/TaskManagment/TaskManagment/backend/src/WebApi/TaskManagement.WebApi.csproj",
-      "packagesPath": "/home/runner/.nuget/packages/",
+      "packagesPath": "/tmp/codeql-scratch-1a906b64b6c7d79e/dbs/csharp/working/packages",
       "outputPath": "/home/runner/work/TaskManagment/TaskManagment/backend/src/WebApi/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [

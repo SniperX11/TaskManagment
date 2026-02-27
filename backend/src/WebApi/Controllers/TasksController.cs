@@ -17,7 +17,7 @@ public class TasksController : ControllerBase
         _taskService = taskService;
     }
 
-    private Guid GetUserId() => Guid.Parse(User.FindFirstValue("userId")!);
+    private Guid? TryGetUserId() => Guid.TryParse(User.FindFirstValue("userId"), out var id) ? id : null;
 
     [HttpGet("api/projects/{projectId}/tasks")]
     public async Task<IActionResult> GetByProject(Guid projectId)
@@ -29,7 +29,9 @@ public class TasksController : ControllerBase
     [HttpPost("api/projects/{projectId}/tasks")]
     public async Task<IActionResult> Create(Guid projectId, [FromBody] CreateTaskRequest request)
     {
-        var task = await _taskService.CreateAsync(projectId, request, GetUserId());
+        var userId = TryGetUserId();
+        if (userId == null) return Unauthorized();
+        var task = await _taskService.CreateAsync(projectId, request, userId.Value);
         return CreatedAtAction(nameof(GetByProject), new { projectId }, task);
     }
 

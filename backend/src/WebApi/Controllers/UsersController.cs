@@ -20,7 +20,9 @@ public class UsersController : ControllerBase
     [HttpGet("me")]
     public async Task<IActionResult> GetMe()
     {
-        var userId = Guid.Parse(User.FindFirstValue("userId")!);
+        var userIdClaim = User.FindFirstValue("userId");
+        if (userIdClaim == null || !Guid.TryParse(userIdClaim, out var userId))
+            return Unauthorized(new { message = "Invalid token." });
         var user = await _userRepository.GetByIdAsync(userId);
         if (user == null) return NotFound();
         return Ok(new { user.Id, user.Email, user.Name, user.Role, user.CreatedAt });
