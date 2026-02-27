@@ -1,0 +1,47 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.vs/
+.vs/
+*.log
+*.nupkg
+*.snupkg
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# ASP.NET Core
+appsettings.Development.json
+appsettings.Local.json
+
+# Node.js / Frontend
+node_modules/
+dist/
+.cache/
+*.local
+.DS_Store
+
+# Vite
+frontend/dist/
+frontend/.vite/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Docker
+.dockerignore
+
+# IDE
+.idea/
+.vscode/settings.json
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+Desktop.ini
