@@ -7,7 +7,7 @@ export const getEmployeeSummary = async (): Promise<EmployeeSummary> => {
 };
 
 export const getEmployeeStatus = async (id: string): Promise<EmployeeStatus> => {
-  const { data } = await apiClient.get<EmployeeStatus>(`/api/dashboard/employee/${id}`);
+  const { data } = await apiClient.get<EmployeeStatus>(`/api/employees/${id}/status`);
   return data;
 };
 

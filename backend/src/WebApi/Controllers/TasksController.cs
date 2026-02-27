@@ -19,6 +19,15 @@ public class TasksController : ControllerBase
 
     private Guid? TryGetUserId() => Guid.TryParse(User.FindFirstValue("userId"), out var id) ? id : null;
 
+    [HttpGet("api/dashboard/my-tasks")]
+    public async Task<IActionResult> GetMyTasks()
+    {
+        var userId = TryGetUserId();
+        if (userId == null) return Unauthorized();
+        var tasks = await _taskService.GetByAssigneeAsync(userId.Value);
+        return Ok(tasks);
+    }
+
     [HttpGet("api/projects/{projectId}/tasks")]
     public async Task<IActionResult> GetByProject(Guid projectId)
     {

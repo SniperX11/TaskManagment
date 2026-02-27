@@ -21,6 +21,12 @@ public class TaskService : ITaskService
         return tasks.Select(MapToResponse);
     }
 
+    public async Task<IEnumerable<TaskResponse>> GetByAssigneeAsync(Guid assigneeId)
+    {
+        var tasks = await _taskRepository.GetByAssigneeAsync(assigneeId);
+        return tasks.Select(MapToResponse);
+    }
+
     public async Task<TaskResponse?> GetByIdAsync(Guid id)
     {
         var task = await _taskRepository.GetByIdAsync(id);
