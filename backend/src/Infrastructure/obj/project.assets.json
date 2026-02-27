@@ -2653,7 +2653,7 @@
     ]
   },
   "packageFolders": {
-    "/tmp/codeql-scratch-1a906b64b6c7d79e/dbs/csharp/working/packages": {}
+    "/home/runner/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
@@ -2661,7 +2661,7 @@
       "projectUniqueName": "/home/runner/work/TaskManagment/TaskManagment/backend/src/Infrastructure/TaskManagement.Infrastructure.csproj",
       "projectName": "TaskManagement.Infrastructure",
       "projectPath": "/home/runner/work/TaskManagment/TaskManagment/backend/src/Infrastructure/TaskManagement.Infrastructure.csproj",
-      "packagesPath": "/tmp/codeql-scratch-1a906b64b6c7d79e/dbs/csharp/working/packages",
+      "packagesPath": "/home/runner/.nuget/packages/",
       "outputPath": "/home/runner/work/TaskManagment/TaskManagment/backend/src/Infrastructure/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
